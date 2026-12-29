@@ -16,8 +16,14 @@ The enabled [syntect 5.3.0](https://github.com/trishume/syntect/tree/e4670846ecf
 | [Solarized](Solarized.txt) | [braver/Solarized · bcd6234b](https://github.com/braver/Solarized/blob/bcd6234b4f5f96d3fd27db079268b5757053072a/LICENSE) |
 | [InspiredGitHub](InspiredGitHub.txt) | [sethlopez/InspiredGitHub.tmtheme · 18ddb271](https://github.com/sethlopez/InspiredGitHub.tmtheme/blob/18ddb271179e118cfc2dd83abf88b915b7328a25/LICENSE) |
 
-## Static Linux distribution
+## Binary distributions
+
+Each archive includes the MIT notices for lumd and Glow and the third-party notices for its target. Windows and macOS programs are built from the same release tag as the Linux program. Their bundled installation and attribution documents include the later desktop packaging instructions.
+
+### Static Linux distribution
 
 The x86-64 Linux build uses Rust 1.101.0 and its bundled musl 1.2.5 and LLVM libunwind. See [musl's COPYRIGHT](musl.txt) from the [1.2.5 source](https://musl.libc.org/releases/musl-1.2.5.tar.gz) and [libunwind's license](libunwind.txt) from [the LLVM revision used by Rust](https://github.com/rust-lang/llvm-project/blob/92e03afdfa564c44fe05fac9cc43180df9a9859d/libunwind/LICENSE.TXT).
 
-The binary archive additionally contains Cargo dependency notices under `licenses/crates/` and Rust library notices under `licenses/rust/`. The build collects them from the selected toolchain and Cargo's resolved packages for the target. Dependency versions and source checksums are recorded in [Cargo.lock](../Cargo.lock). Review these notices again when updating the toolchain or bundled assets.
+### Cargo and runtime licenses
+
+Each binary archive additionally contains Cargo dependency notices under `licenses/crates/` and Rust library notices under `licenses/rust/`. The build collects them from the selected toolchain and Cargo's resolved packages for the target. Dependency versions and source checksums are recorded in [Cargo.lock](../Cargo.lock). Review these notices again when updating the toolchain or bundled assets.

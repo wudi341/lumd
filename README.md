@@ -6,16 +6,64 @@
 
 ## 开始使用
 
-**Linux x86-64**　将发布的静态包和 `SHA256SUMS` 放在同一目录。只下载一个包时可用 `--ignore-missing` 跳过另一个包的校验。
+从 [v0.1.0 Release](https://github.com/wudi341/lumd/releases/tag/v0.1.0) 下载对应架构的压缩包和同一版本的 [SHA256SUMS](https://github.com/wudi341/lumd/releases/download/v0.1.0/SHA256SUMS)。把两个文件放进同一目录，在该目录执行以下命令。
 
-```sh
-sha256sum --check --ignore-missing SHA256SUMS
-tar -xzf lumd-0.1.0-x86_64-unknown-linux-musl.tar.gz
-cd lumd-0.1.0-x86_64-unknown-linux-musl
-./lumd -p README.md
+| 平台 | 下载文件 |
+| --- | --- |
+| Windows x64 | `lumd-0.1.0-x86_64-pc-windows-msvc.zip` |
+| Windows ARM64 | `lumd-0.1.0-aarch64-pc-windows-msvc.zip` |
+| macOS · Apple Silicon | `lumd-0.1.0-aarch64-apple-darwin.tar.gz` |
+| macOS · Intel | `lumd-0.1.0-x86_64-apple-darwin.tar.gz` |
+| Linux x86-64 | `lumd-0.1.0-x86_64-unknown-linux-musl.tar.gz` |
+
+### Windows
+
+在 PowerShell 中运行。命令按系统架构选择文件，校验通过后解压并打开本文。以后可以在解压目录运行 `.\lumd.exe .` 浏览文件，也可将此目录加入用户 PATH。
+
+```powershell
+$cpu = switch ([Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString()) {
+    'X64'   { 'x86_64' }
+    'Arm64' { 'aarch64' }
+    default { throw 'Unsupported architecture' }
+}
+$file = "lumd-0.1.0-$cpu-pc-windows-msvc.zip"
+$entry = Get-Content -LiteralPath .\SHA256SUMS | Where-Object { $_.EndsWith("  $file") }
+if (!$entry -or (Get-FileHash -Algorithm SHA256 -LiteralPath $file).Hash -ne $entry.Substring(0,64)) {
+    throw 'SHA-256 mismatch'
+}
+Expand-Archive -LiteralPath $file -DestinationPath .
+Set-Location ([IO.Path]::GetFileNameWithoutExtension($file))
+.\lumd.exe -p README.md
 ```
 
-**从源码构建**　需要 Rust 1.89 或更新版本、Cargo 和本机链接器。运行时无需 Go、Glow 或独立语法文件。
+### macOS
+
+在原生终端运行。Apple Silicon 对应 `arm64`，Intel 对应 `x86_64`。若使用 Rosetta 启动终端，`uname -m` 可能显示 `x86_64`。选用 Apple Silicon 包时将 `cpu` 设为 `aarch64`。
+
+```sh
+case "$(uname -m)" in
+  arm64)  cpu=aarch64 ;;
+  x86_64) cpu=x86_64 ;;
+esac
+dir="lumd-0.1.0-$cpu-apple-darwin"
+file="$dir.tar.gz"
+grep -F "  $file" SHA256SUMS | shasum -a 256 -c - &&
+  tar -xzf "$file" && cd "$dir" && ./lumd -p README.md
+```
+
+Windows 包未使用 Authenticode 签名，macOS 包未使用 Apple Developer ID 签名或公证。遇到系统拦截时，可选择下方的源码构建方式。无需关闭系统保护。
+
+### Linux x86-64
+
+```sh
+sha256sum --check --ignore-missing SHA256SUMS &&
+  tar -xzf lumd-0.1.0-x86_64-unknown-linux-musl.tar.gz &&
+  cd lumd-0.1.0-x86_64-unknown-linux-musl && ./lumd -p README.md
+```
+
+### 从源码构建
+
+需要 Rust 1.89 或更新版本、Cargo 和本机链接器。运行时无需 Go、Glow 或独立语法文件。
 
 ```sh
 cargo build --release --locked
