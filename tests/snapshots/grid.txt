@@ -1,0 +1,31 @@
+# 晨读笔记
+
+The same page, read at
+different widths. 咖啡馆
+里，工程师 👩‍💻 正在校对
+café 和 🇨🇳 的显示宽度。
+
+1. 翻到目录
+2. 核对文字
+   • 组合音标
+   • 中英混排
+
+│ 风从院中吹来，窗边的便
+│ 签被掀起了一角。
+
+章节 │ 样本       │ 页码
+─────┼────────────┼─────
+地名 │ 成都、杭州 │   17
+     │ 与乌鲁木齐 │
+路径 │ docs/      │   23
+     │ notes/     │
+     │ long-      │
+     │ unbroken-  │
+     │ filename.m │
+     │ d          │
+
+┃ fn main() {
+┃     let city = "厦门";
+┃     println!("Hello, {
+┃ city}!");
+┃ }

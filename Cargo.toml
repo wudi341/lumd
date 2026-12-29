@@ -1,0 +1,25 @@
+[package]
+name = "lumd"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+authors = ["wudi341 and lumd contributors"]
+readme = "README.md"
+description = "A local Markdown reader and pager for narrow terminals"
+license = "MIT"
+
+[dependencies]
+clap = { version = "4.5", features = ["derive"] }
+crossterm = { version = "0.29", default-features = false, features = ["events", "windows"] }
+pulldown-cmark = { version = "0.13.6", default-features = false }
+syntect = { version = "5.3", default-features = false, features = ["default-syntaxes", "default-themes", "regex-fancy"] }
+unicode-linebreak = "0.1"
+unicode-segmentation = "1.12"
+unicode-width = "0.2"
+
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1.1", features = ["fs", "termios"] }
+signal-hook = "0.3"
+
+[profile.release]
+strip = true
