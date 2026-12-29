@@ -9,4 +9,8 @@ Initial release of lumd, an independent Rust terminal reader inspired by Glow.
 - Wrap by Unicode grapheme cluster and terminal column. Show fields vertically when a table no longer fits and preserve an approximate reading position after resize.
 - Limit repeated table labels and blank padding. On Unix, handle terminal disconnection and termination signals even during incomplete input or a blocked repaint.
 
-The prebuilt archive targets x86-64 Linux and includes a static executable, matching source and notices. Verify both archives with the accompanying `SHA256SUMS` file. Other platforms can build from source. For usage and known limits, see README.md and HANDOFF.md.
+### Distribution update for v0.1.0
+
+The [existing release](https://github.com/wudi341/lumd/releases/tag/v0.1.0) now includes Windows x64 and ARM64 ZIPs and macOS Intel and Apple Silicon tarballs. Each program was built and tested on its native GitHub runner using the original tag. The Linux x86-64 static archive, source archive and tag are unchanged.
+
+Use the updated [SHA256SUMS](https://github.com/wudi341/lumd/releases/download/v0.1.0/SHA256SUMS) to verify any of the six archives. See [installation instructions](docs/QUICKSTART.md#install) and [verification details](HANDOFF.md).

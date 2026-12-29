@@ -58,7 +58,7 @@ Linux x86-64 上 Rust 1.89 与 1.101 的 GNU 构建和 1.101 的 musl 构建均�
 
 [首次 CI](https://github.com/wudi341/lumd/actions/runs/52557957913) 的 5 个任务均通过。托管 Ubuntu 和 macOS 各通过 20 项单元测试与 8 项 CLI 测试，Windows 通过 20 项单元测试与 7 项 CLI 测试。Linux 任务额外验证了静态构建、12 项 PTY 测试和独立计宽。macOS、Windows 的交互式终端行为未实测。
 
-v0.1.0 标签固定于 [70973ef](https://github.com/wudi341/lumd/commit/70973efdc7025420eb0292f5d0c411630c4d42d5)。托管构建产出的两个压缩包与本地验收包摘要一致。[发布流程](docs/RELEASING.md)增加了独立的手动发布步骤，发行包从对应标签的提交构建。请以 [Releases](https://github.com/wudi341/lumd/releases) 中的实际记录及附件为准。
+v0.1.0 标签固定于 [70973ef](https://github.com/wudi341/lumd/commit/70973efdc7025420eb0292f5d0c411630c4d42d5)。首轮托管构建产出的 Linux 和源码包与本地验收包摘要一致。[发布流程](docs/RELEASING.md)增加了独立的手动发布步骤，发行包从对应标签的提交构建。请以 [Releases](https://github.com/wudi341/lumd/releases) 中的实际记录及附件为准。
 
 ## v0.1.0 原生桌面包
 
