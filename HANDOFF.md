@@ -43,7 +43,7 @@ Linux x86-64 上 Rust 1.89 与 1.101 的 GNU 构建和 1.101 的 musl 构建均�
 
 ## 已知限制
 
-- 实际运行平台为 Linux x86-64。Windows GNU 和 Apple Silicon macOS 的本地证据仅为交叉编译检查。远程测试见下方记录。
+- 首轮本地验收在 Linux x86-64 上完成。Windows 和 macOS 的原生构建与远程测试见下方记录。
 - UTF-8 文档和解析结构整体驻留内存。管道按块输出，分页器仍会缓存全部显示行。极大文档会增加内存及重排开销。块内位置按比例估算，缩放时不能保证顶部字符完全不变。
 - 终端和字体的字宽规则可能不同。极窄时省略外层缩进、压缩编号，单个字素也放不下时使用替代符。宽度恢复后会从原始内容重排。
 - 终端写满或已断连时无法保证屏幕接收到恢复序列。Unix 的 SIGKILL 不可捕获。目录浏览跳过符号链接，但不构成文件访问隔离机制。
@@ -63,3 +63,7 @@ v0.1.0 标签固定于 [70973ef](https://github.com/wudi341/lumd/commit/70973efd
 ## v0.1.0 原生桌面包
 
 补充包沿用提交 `70973ef`。Windows x64、Windows ARM64、Intel Mac 和 Apple Silicon 的目标及原生验收步骤见[发布指南](docs/RELEASING.md)。使用两个独立的手动阶段，先构建和测试，再按已审阅的校验清单上传。标签、Linux 静态包和原始源码包保持不变。实际交付以 [v0.1.0 Release](https://github.com/wudi341/lumd/releases/tag/v0.1.0) 的附件与 SHA256SUMS 为准。
+
+[原生构建 52638624050](https://github.com/wudi341/lumd/actions/runs/52638624050) 使用 `0fa3937` 的打包工具及安装说明，编译的程序源码和依赖锁定文件均取自 `v0.1.0`。两种 Windows 架构各通过 20 项单元和 7 项 CLI 测试，两种 macOS 架构各通过 20 项单元和 8 项 CLI 测试。四个运行器均完成解压后的版本、文件与管道快照测试及 45,762 行计宽检查。未在这两个系统上做交互式终端验收。Windows 包依赖 Visual C++ 运行库，未作 Authenticode 签名，macOS 包未做 Developer ID 签名或公证。
+
+[附件更新 52639080904](https://github.com/wudi341/lumd/actions/runs/52639080904) 已完成。原 Release ID、标签目标、发布日期及原 Linux 与源码包的 ID 和摘要均未改变。已从公开链接下载全部六个压缩包及[校验文件](https://github.com/wudi341/lumd/releases/download/v0.1.0/SHA256SUMS)，逐字节对比通过。六条记录的清单 SHA-256 为 `812d5f5b9782b48fb55d1366d82068655fe0e02001ef625dfd895654ed670658`。

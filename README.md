@@ -10,11 +10,11 @@
 
 | 平台 | 下载文件 |
 | --- | --- |
-| Windows x64 | `lumd-0.1.0-x86_64-pc-windows-msvc.zip` |
-| Windows ARM64 | `lumd-0.1.0-aarch64-pc-windows-msvc.zip` |
-| macOS · Apple Silicon | `lumd-0.1.0-aarch64-apple-darwin.tar.gz` |
-| macOS · Intel | `lumd-0.1.0-x86_64-apple-darwin.tar.gz` |
-| Linux x86-64 | `lumd-0.1.0-x86_64-unknown-linux-musl.tar.gz` |
+| Windows x64 | [lumd-0.1.0-x86_64-pc-windows-msvc.zip](https://github.com/wudi341/lumd/releases/download/v0.1.0/lumd-0.1.0-x86_64-pc-windows-msvc.zip) |
+| Windows ARM64 | [lumd-0.1.0-aarch64-pc-windows-msvc.zip](https://github.com/wudi341/lumd/releases/download/v0.1.0/lumd-0.1.0-aarch64-pc-windows-msvc.zip) |
+| macOS · Apple Silicon | [lumd-0.1.0-aarch64-apple-darwin.tar.gz](https://github.com/wudi341/lumd/releases/download/v0.1.0/lumd-0.1.0-aarch64-apple-darwin.tar.gz) |
+| macOS · Intel | [lumd-0.1.0-x86_64-apple-darwin.tar.gz](https://github.com/wudi341/lumd/releases/download/v0.1.0/lumd-0.1.0-x86_64-apple-darwin.tar.gz) |
+| Linux x86-64 | [lumd-0.1.0-x86_64-unknown-linux-musl.tar.gz](https://github.com/wudi341/lumd/releases/download/v0.1.0/lumd-0.1.0-x86_64-unknown-linux-musl.tar.gz) |
 
 ### Windows
 
@@ -35,6 +35,8 @@ Expand-Archive -LiteralPath $file -DestinationPath .
 Set-Location ([IO.Path]::GetFileNameWithoutExtension($file))
 .\lumd.exe -p README.md
 ```
+
+Windows 版依赖 Microsoft Visual C++ v14 运行库。如果启动时提示缺少 `VCRUNTIME140.dll`，请从[微软官方下载页](https://learn.microsoft.com/zh-cn/cpp/windows/latest-supported-vc-redist?view=msvc-170)安装与程序架构匹配的可再发行程序包。
 
 ### macOS
 
