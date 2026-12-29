@@ -43,7 +43,7 @@ Linux x86-64 上 Rust 1.89 与 1.101 的 GNU 构建和 1.101 的 musl 构建均�
 
 ## 已知限制
 
-- 实际运行平台为 Linux x86-64。Windows GNU 和 Apple Silicon macOS 的本地证据仅为交叉编译检查。以具体平台上的运行结果评估交互兼容性。
+- 实际运行平台为 Linux x86-64。Windows GNU 和 Apple Silicon macOS 的本地证据仅为交叉编译检查。远程测试见下方记录。
 - UTF-8 文档和解析结构整体驻留内存。管道按块输出，分页器仍会缓存全部显示行。极大文档会增加内存及重排开销。块内位置按比例估算，缩放时不能保证顶部字符完全不变。
 - 终端和字体的字宽规则可能不同。极窄时省略外层缩进、压缩编号，单个字素也放不下时使用替代符。宽度恢复后会从原始内容重排。
 - 终端写满或已断连时无法保证屏幕接收到恢复序列。Unix 的 SIGKILL 不可捕获。目录浏览跳过符号链接，但不构成文件访问隔离机制。
@@ -52,3 +52,10 @@ Linux x86-64 上 Rust 1.89 与 1.101 的 GNU 构建和 1.101 的 musl 构建均�
 ## 复核入口
 
 [使用方法](README.md) · [发布流程](docs/RELEASING.md) · [基准与限制](docs/BENCHMARK.md) · [第三方署名](licenses/README.md)。首版到此停止扩展。后续确认发布状态时应核对 GitHub 实际链接和下载资产，不从本地版本号推断。
+
+
+## 远程验证与发行
+
+[首次 CI](https://github.com/wudi341/lumd/actions/runs/52557957913) 的 5 个任务均通过。托管 Ubuntu 和 macOS 各通过 20 项单元测试与 8 项 CLI 测试，Windows 通过 20 项单元测试与 7 项 CLI 测试。Linux 任务额外验证了静态构建、12 项 PTY 测试和独立计宽。macOS、Windows 的交互式终端行为未实测。
+
+v0.1.0 标签固定于 [70973ef](https://github.com/wudi341/lumd/commit/70973efdc7025420eb0292f5d0c411630c4d42d5)。托管构建产出的两个压缩包与本地验收包摘要一致。[发布流程](docs/RELEASING.md)增加了独立的手动发布步骤，发行包从对应标签的提交构建。请以 [Releases](https://github.com/wudi341/lumd/releases) 中的实际记录及附件为准。
